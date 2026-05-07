@@ -1,0 +1,999 @@
+# Empirical Analysis
+
+## Setup + Data
+
+```{r}
+library(tidyverse)
+library(coolorrr)
+library(estimatr)
+library(sjPlot)
+library(patchwork)
+library(socsci)
+library(here)
+set_theme()
+set_palette()
+saveit <- function(num = 1, ht = 4, wd = 6) {
+  ggsave(
+    here("03_output", paste0("fig", num, ".png")),
+    height = ht,
+    width = wd,
+    dpi = 500
+  )
+}
+```
+
+```{r}
+read_csv(
+  here("02_data", "final_data.csv")
+) -> dt
+```
+
+Filter just to non-directed dyads post WW2
+
+```{r}
+dt |>
+  filter(year > 1945) -> dt
+
+dt |>
+  mutate(
+    dyad = pmin(ccode1, ccode2) * 1000 + pmax(ccode1, ccode2)
+  ) -> dt
+
+dt |>
+  group_by(ccode1, year) |>
+  mutate(
+    order1 = any(order == 1) + 0
+  ) |>
+  group_by(ccode2, year) |>
+  mutate(
+    order2 = any(order == 1) + 0
+  ) |>
+  ungroup() |>
+  mutate(
+    order_status = frcode(
+      order == 1 ~ "Within",
+      order1 == 1 & order2 == 1 & order == 0 ~ "Between",
+       TRUE ~ "Outside"
+    )
+  ) -> dt
+```
+
+## Average Order Distances
+
+
+### Dyadic Analysis
+
+Estimate dyadic differences by order status:
+
+```{r}
+## distance for full post WW2 period:
+lm_robust(
+  unga_dist ~ order_status,
+  data = dt |> filter(ccode1 < ccode2),
+  se_type = "stata",
+  clusters = dyad
+) -> unga_fit
+
+lm_robust(
+  demo_dist ~ order_status,
+  data = dt |> filter(ccode1 < ccode2),
+  se_type = "stata",
+  clusters = dyad
+) -> demo_fit
+
+## distance for Cold War
+lm_robust(
+  unga_dist ~ order_status,
+  data = dt |> filter(year < 1990) |> filter(ccode1 < ccode2),
+  se_type = "stata",
+  clusters = dyad
+) -> unga_fit_cw
+
+lm_robust(
+  demo_dist ~ order_status,
+  data = dt |> filter(year < 1990) |> filter(ccode1 < ccode2),
+  se_type = "stata",
+  clusters = dyad
+) -> demo_fit_cw
+
+## distance post-cold war
+lm_robust(
+  unga_dist ~ order_status,
+  data = dt |> filter(year > 1991) |> filter(ccode1 < ccode2),
+  se_type = "stata",
+  clusters = dyad
+) -> unga_fit_postcw
+
+lm_robust(
+  demo_dist ~ order_status,
+  data = dt |> filter(year > 1991) |> filter(ccode1 < ccode2),
+  se_type = "stata",
+  clusters = dyad
+) -> demo_fit_postcw
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 4
+#| fig-width: 8
+
+plot_model(
+  unga_fit,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "UNGA Ideal Point Distance",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) -> p1
+
+plot_model(
+  demo_fit,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "Governance Distance",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) -> p2
+
+p1 + p2 +
+  plot_annotation(
+    title = "Avg. distance with cluster-robust 95% CIs (all post-WW2 dyads)"
+  )
+saveit(1, 4, 8)
+```
+
+```{r}
+#| fig-height: 4
+#| fig-width: 8
+
+plot_model(
+  unga_fit_cw,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "UNGA Ideal Point Distance",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) -> p1
+
+plot_model(
+  demo_fit_cw,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "Governance Distance",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) -> p2
+
+p1 + p2 +
+  plot_annotation(
+    title = "Avg. distance with cluster-robust 95% CIs (Cold War dyads only)"
+  )
+saveit(2, 4, 8)
+```
+
+```{r}
+#| fig-height: 4
+#| fig-width: 8
+
+plot_model(
+  unga_fit_postcw,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "UNGA Ideal Point Distance",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) -> p1
+
+plot_model(
+  demo_fit_postcw,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "Governance Distance",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) -> p2
+
+p1 + p2 +
+  plot_annotation(
+    title = "Avg. distance with cluster-robust 95% CIs (post-Cold War dyads only)"
+  )
+saveit(3, 4, 8)
+```
+
+### Only Dyads Paired with Order Leaders
+
+During cold war distance to USA vs USSR:
+
+```{r}
+lm_robust(
+  unga_dist ~ order_status,
+  data = dt |> filter(ccode2 == 2, year < 1990),
+  se_type = "stata",
+  clusters = dyad
+) -> usa_cw_unga_dist
+lm_robust(
+  unga_dist ~ order_status,
+  data = dt |> filter(ccode2 == 365, year < 1990),
+  se_type = "stata",
+  clusters = dyad
+) -> rus_cw_unga_dist
+lm_robust(
+  demo_dist ~ order_status,
+  data = dt |> filter(ccode2 == 2, year < 1990),
+  se_type = "stata",
+  clusters = dyad
+) -> usa_cw_demo_dist
+lm_robust(
+  demo_dist ~ order_status,
+  data = dt |> filter(ccode2 == 365, year < 1990),
+  se_type = "stata",
+  clusters = dyad
+) -> rus_cw_demo_dist
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 8
+#| fig-width: 8
+
+plot_model(
+  usa_cw_unga_dist,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "USA: Ideal Points",
+    x = NULL,
+    y = NULL
+  ) -> p1
+plot_model(
+  usa_cw_demo_dist,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "USA: Governance",
+    x = NULL,
+    y = NULL
+  ) -> p2
+plot_model(
+  rus_cw_unga_dist,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "USSR: Ideal Points",
+    x = NULL,
+    y = NULL
+  ) -> p3
+plot_model(
+  rus_cw_unga_dist,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle = "USSR: Governance",
+    x = NULL,
+    y = NULL
+  ) -> p4
+(p1 + p2) / (p3 + p4) +
+  plot_annotation(
+    title = "Avg. distance from order leader with 95% cluster-robust CIs"
+  )
+saveit(4, 8, 8)
+```
+
+Distance for USA post cold war:
+
+```{r}
+lm_robust(
+  unga_dist ~ order_status,
+  data = dt |> filter(ccode2 == 2, year > 1991),
+  se_type = "stata",
+  clusters = dyad
+) -> usa_post_unga_dist
+lm_robust(
+  demo_dist ~ order_status,
+  data = dt |> filter(ccode2 == 2, year > 1991),
+  se_type = "stata",
+  clusters = dyad
+) -> usa_post_demo_dist
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 4
+#| fig-width: 8
+
+plot_model(
+  usa_post_unga_dist,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle= "Ideal Points",
+    x = NULL,
+    y = NULL
+  ) -> p1
+
+plot_model(
+  usa_post_demo_dist,
+  "pred",
+  terms = "order_status"
+) +
+  labs(
+    title = NULL,
+    subtitle= "Governance",
+    x = NULL,
+    y = NULL
+  ) -> p2
+p1 + p2 +
+  plot_annotation(
+    title = "Avg. distance from USA post-Cold War with cluster-robust 95% CIs"
+  )
+saveit(5, 4, 8)
+```
+
+## Time-series Analysis
+
+Get function to estimate time-series and simulate predictions:
+
+```{r}
+source(here("01_code", "_sim_pred.R"))
+source(here("01_code", "_lm_ts.R"))
+```
+
+### USSR/Russia Ideal Point TS
+
+Aggregate communist order to year level and measure average distance between USSR/Russia with subordinates:
+
+```{r}
+dt |>
+  group_by(ccode1) |>
+  mutate(
+    evercom = any(order[ccode2 == 365] == 1)+ 0
+  ) |>
+  filter(ccode2 == 365, evercom == 1) |>
+  group_by(year) |>
+  summarize(
+    y = mean(unga_dist, na.rm = T)
+  ) |>
+  ungroup() |>
+  mutate(
+    ylag = lag(y, order_by = year)
+  ) -> rus_dt
+
+lm_ts(
+  "y", 
+  rus_dt |> filter(year < 1990), 
+  n_lags = 2, 
+  drift = T, 
+  trend = F
+) -> rus_fit
+yfit <- fitted(rus_fit)
+rus_dt$yfit <- NA
+rus_dt$yfit[as.numeric(names(yfit))] <- yfit
+
+sim_pred_ts(
+  rus_fit,
+  n = 5
+) -> rus_sims
+
+rus_sims$year <- 1990:1994
+bind_rows(
+  tibble(
+    yfit = rus_dt$yfit[rus_dt$year == 1989],
+    year = 1989
+  ),
+  rus_sims
+) -> rus_sims
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+
+ggplot(rus_dt |> filter(year < 1995)) +
+  aes(year) +
+  geom_vline(
+    xintercept = 1990,
+    linewidth = 1,
+    color = "gray"
+  ) +
+  geom_line(
+    aes(y = y, linetype = "Observed")
+  ) +
+  geom_line(
+    aes(y = yfit, linetype = "Within Sample\nForecast")
+  ) +
+  geom_line(
+    data = rus_sims,
+    aes(y = yfit, linetype = "Out of Sample\nForecast")
+  ) +
+  geom_ribbon(
+    data = rus_sims,
+    aes(ymin = ylo, ymax = yhi, fill = "95% CI"),
+    alpha = 0.2
+  ) +
+  geom_text(
+    x = 1990,
+    y = 1.4,
+    label = expression("Order Collapse"%->%""),
+    hjust = 1.05
+  ) +
+  theme(
+    legend.position = "bottom",
+    plot.title.position = "plot"
+  ) +
+  labs(
+    linetype = NULL,
+    fill = NULL,
+    title = expression(
+      "Collapse "%->%" break in ideological alignment with order leader"
+    ),
+    subtitle = "Mean Ideal Point Distance between USSR and Subordinates, 1946-1994",
+    x = NULL,
+    y = NULL
+  )
+saveit(6, 4, 6)
+```
+
+### USSR/Russia Governance TS
+
+Aggregate communist order to year level and measure average distance between USSR/Russia with subordinates:
+
+```{r}
+dt |>
+  group_by(ccode1) |>
+  mutate(
+    evercom = any(order[ccode2 == 365] == 1)+ 0
+  ) |>
+  filter(ccode2 == 365, evercom == 1) |>
+  group_by(year) |>
+  summarize(
+    y = mean(demo_dist, na.rm = T)
+  ) |>
+  ungroup() |>
+  mutate(
+    ylag = lag(y, order_by = year)
+  ) -> rus_dt
+lm_ts(
+  "y", 
+  rus_dt |> filter(year < 1990), 
+  n_lags = 2, 
+  drift = T, 
+  trend = F
+) -> rus_fit
+yfit <- fitted(rus_fit)
+rus_dt$yfit <- NA
+rus_dt$yfit[as.numeric(names(yfit))] <- yfit
+
+sim_pred_ts(
+  rus_fit,
+  n = 5
+) -> rus_sims
+
+rus_sims$year <- 1990:1994
+bind_rows(
+  tibble(
+    yfit = rus_dt$yfit[rus_dt$year == 1989],
+    year = 1989
+  ),
+  rus_sims
+) -> rus_sims
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+
+ggplot(rus_dt |> filter(year < 1995)) +
+  aes(year) +
+  geom_vline(
+    xintercept = 1990,
+    linewidth = 1,
+    color = "gray"
+  ) +
+  geom_line(
+    aes(y = y, linetype = "Observed")
+  ) +
+  geom_line(
+    aes(y = yfit, linetype = "Within Sample\nForecast")
+  ) +
+  geom_line(
+    data = rus_sims,
+    aes(y = yfit, linetype = "Out of Sample\nForecast")
+  ) +
+  geom_ribbon(
+    data = rus_sims,
+    aes(ymin = ylo, ymax = yhi, fill = "95% CI"),
+    alpha = 0.2
+  ) +
+  geom_text(
+    x = 1990,
+    y = .17,
+    label = expression("Order Collapse"%->%""),
+    hjust = 1.05
+  ) +
+  theme(
+    legend.position = "bottom",
+    plot.title.position = "plot"
+  ) +
+  labs(
+    linetype = NULL,
+    fill = NULL,
+    title = expression(
+      "Collapse "%->%" break in governance alignment with order leader"
+    ),
+    subtitle = "Mean Governance Distance between USSR and Subordinates, 1946-1994",
+    x = NULL,
+    y = NULL
+  )
+saveit(7, 4, 6)
+```
+
+### USA Ideal Point TS
+
+Aggregate liberal order to year level and measure average distance between USSR/Russia with subordinates:
+
+```{r}
+dt |>
+  group_by(ccode1) |>
+  filter(ccode2 == 2, order == 1) |>
+  group_by(year) |>
+  summarize(
+    y = mean(unga_dist, na.rm = T)
+  ) |>
+  ungroup() |>
+  filter(year > 1980) |>
+  mutate(
+    ylag = lag(y, order_by = year)
+  ) -> usa_dt
+lm_ts(
+  "y", 
+  usa_dt |> filter(year < 2025), 
+  n_lags = 2, 
+  drift = T, 
+  trend = F
+) -> usa_fit
+yfit <- fitted(usa_fit)
+usa_dt$yfit <- NA
+usa_dt$yfit[as.numeric(names(yfit))] <- yfit
+
+sim_pred_ts(
+  usa_fit,
+  n = 5
+) -> usa_sims
+
+usa_sims$year <- 2025:2029
+bind_rows(
+  tibble(
+    yfit = usa_dt$yfit[usa_dt$year == 2024],
+    year = 2024
+  ),
+  usa_sims
+) -> usa_sims
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+
+ggplot(usa_dt) +
+  aes(year) +
+  geom_vline(
+    xintercept = 2025,
+    linewidth = 1,
+    color = "gray"
+  ) +
+  geom_line(
+    aes(y = y, linetype = "Observed")
+  ) +
+  geom_line(
+    aes(y = yfit, linetype = "Within Sample\nForecast")
+  ) +
+  geom_line(
+    data = usa_sims,
+    aes(y = yfit, linetype = "Out of Sample\nForecast")
+  ) +
+  geom_ribbon(
+    data = usa_sims,
+    aes(ymin = ylo, ymax = yhi, fill = "95% CI"),
+    alpha = 0.2
+  ) +
+  geom_text(
+    x = 2025,
+    y = 2.1,
+    label = expression("Order Collapse"%->%""),
+    hjust = 1.05
+  ) +
+  theme(
+    legend.position = "bottom",
+    plot.title.position = "plot"
+  ) +
+  labs(
+    linetype = NULL,
+    fill = NULL,
+    title = expression(
+      "Collapse "%->%" break in ideological alignment with order leader"
+    ),
+    subtitle = "Mean Ideal Point Distance between USA and Subordinates, 1980-2025",
+    x = NULL,
+    y = NULL
+  )
+saveit(8, 4, 6)
+```
+
+### USA Governance TS
+
+Aggregate liberal order to year level and measure average distance between USSR/Russia with subordinates:
+
+```{r}
+dt |>
+  group_by(ccode1) |>
+  filter(ccode2 == 2, order == 1) |>
+  group_by(year) |>
+  summarize(
+    y = mean(demo_dist, na.rm = T)
+  ) |>
+  ungroup() |>
+  filter(year > 1980) |>
+  mutate(
+    ylag = lag(y, order_by = year)
+  ) -> usa_dt
+lm_ts(
+  "y", 
+  usa_dt |> filter(year < 2025), 
+  n_lags = 2, 
+  drift = T, 
+  trend = F
+) -> usa_fit
+yfit <- fitted(usa_fit)
+usa_dt$yfit <- NA
+usa_dt$yfit[as.numeric(names(yfit))] <- yfit
+
+sim_pred_ts(
+  usa_fit,
+  n = 5
+) -> usa_sims
+
+usa_sims$year <- 2025:2029
+bind_rows(
+  tibble(
+    yfit = usa_dt$yfit[usa_dt$year == 2024],
+    year = 2024
+  ),
+  usa_sims
+) -> usa_sims
+```
+
+Plot results:
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+
+ggplot(usa_dt) +
+  aes(year) +
+  geom_vline(
+    xintercept = 2025,
+    linewidth = 1,
+    color = "gray"
+  ) +
+  geom_line(
+    aes(y = y, linetype = "Observed")
+  ) +
+  geom_line(
+    aes(y = yfit, linetype = "Within Sample\nForecast")
+  ) +
+  geom_line(
+    data = usa_sims,
+    aes(y = yfit, linetype = "Out of Sample\nForecast")
+  ) +
+  geom_ribbon(
+    data = usa_sims,
+    aes(ymin = ylo, ymax = yhi, fill = "95% CI"),
+    alpha = 0.2
+  ) +
+  geom_text(
+    x = 2025,
+    y = .11,
+    label = expression("Order Collapse"%->%""),
+    hjust = 1.05
+  ) +
+  theme(
+    legend.position = "bottom",
+    plot.title.position = "plot"
+  ) +
+  labs(
+    linetype = NULL,
+    fill = NULL,
+    title = expression(
+      "Collapse "%->%" break in governance alignment with order leader"
+    ),
+    subtitle = "Mean Governance Distance between USA and Subordinates, 1980-2025",
+    x = NULL,
+    y = NULL
+  )
+saveit(9, 4, 6)
+```
+
+
+
+# Theoretical simulation
+
+```{r}
+source(here("01_code", "_new_simulation.R"))
+source(here("01_code", "_my_mean_ci.R"))
+```
+
+Run a simulation with 50 states and 1 hierarch for simplicity that tests impact of distance on order membership rate. Rerun 100 times.
+
+```{r}
+## setup test values
+test_dist <- expand_grid(
+  it = 1:100,
+  r = seq(.1, 1, by = .1),
+  s = seq(.1, 1, by = .1),
+  war = 0,
+  members = 0
+)
+
+library(progress)
+
+total_iterations <- nrow(test_dist)
+pb <- progress_bar$new(
+  format = "  Progress [:bar] :percent | ETA: :eta",
+  total = total_iterations, 
+  clear = FALSE, 
+  width = 60
+)
+
+for(i in 1:nrow(test_dist)) {
+  pb$tick()
+  ns <- 10
+  dt <- tibble(
+    id = 1:ns,
+    s  = runif(ns, 0, 0.2),
+    r  = runif(ns, 0, 0.2),
+    k  = runif(ns, .1, 1),
+    ss = runif(ns, .075, 1)
+  )
+  dt$r[dt$k == min(dt$k)] <- test_dist$r[i]
+  dt$s[dt$k == min(dt$k)] <- test_dist$s[i]
+  sim_out <- main_sim(dt, hs = 1)
+  test_dist$war[i] <- mean(sim_out$war)
+  test_dist$members[i] <- mean(sim_out$hm)
+}
+```
+
+Summarize the results for plotting:
+
+```{r}
+test_dist |>
+  group_by(s, r) |>
+  summarize(
+    my_mean_ci(members)
+  ) -> sim_results
+```
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| message: false
+#| warning: false
+
+sim_results |>
+  mutate(
+    r = paste0("r = ", r)
+  ) |>
+  ggplot() +
+  aes(s, y, ymin = ymin, ymax = ymax) +
+  facet_wrap(~ r, ncol = 5) +
+  geom_hline(
+    yintercept = 0.5,
+    lty = 2
+  ) +
+  geom_point(
+    aes(shape = "Point Estimate\n(95% CI)")
+  ) +
+  geom_line(lty = 2) +
+  geom_ribbon(
+    alpha = .2
+  ) +
+  geom_smooth(
+    aes(color = "Mean"),
+    method = "lm",
+    formula = y ~ 1,
+    se = F
+  ) +
+  scale_y_continuous(
+    labels = scales::percent
+  ) +
+  scale_x_continuous(
+    breaks = NULL
+  ) +
+  theme(
+    axis.text.x = element_blank(),
+    legend.position = "bottom",
+    plot.title.position = "plot"
+  ) +
+  labs(
+    title = expression("Leader deviation "%->%" decline in order"),
+    subtitle = "% systemic order membership by leader ideology (r) and governance (s)",
+    x = expression("s: 0.5 "%->%" 1"),
+    y = NULL,
+    shape = NULL,
+    color = NULL
+  )
+saveit(10)
+```
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+lm_robust(
+  members ~ s + r, test_dist, se_type = "stata"
+) |>
+  tidy() |>
+  filter(term %in% c("s", "r")) |>
+  mutate(
+    term = c("Governance (s)", "Ideology (r)")
+  ) |>
+  ggplot() +
+  aes(estimate, term, xmin = conf.low, xmax = conf.high) +
+  geom_pointrange() +
+  geom_vline(
+    xintercept = 0,
+    lty = 2
+  ) +
+  labs(
+    title = expression(
+      "Leader deviation "%->%" decline in order"
+    ),
+    subtitle = "OLS estimates from simulation data for change to % systemic order membership",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    plot.title.position = "plot"
+  ) +
+  scale_x_continuous(
+    labels = scales::percent
+  )
+saveit(11)
+```
+
+Summarize the results for plotting:
+
+```{r}
+test_dist |>
+  group_by(members) |>
+  summarize(
+    my_mean_ci(war)
+  ) -> sim_results
+```
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+#| message: false
+#| warning: false
+
+sim_results |>
+  ggplot() +
+  aes(members, y, ymin = ymin, ymax = ymax) +
+  geom_point(
+    aes(shape = "Point Estimate\n(95% CI)")
+  ) +
+  geom_line(lty = 2) +
+  geom_ribbon(
+    alpha = .2
+  ) +
+  scale_y_continuous(
+    labels = scales::percent
+  ) +
+  scale_x_continuous(
+    labels = scales::percent
+  ) +
+  theme(
+    legend.position = "bottom",
+    plot.title.position = "plot"
+  ) +
+  labs(
+    title = expression("Order decline "%->%" more systemic conflict"),
+    subtitle = "% systemic conflict initiation rate by systemic order membership",
+    x = NULL,
+    y = NULL,
+    shape = NULL,
+    color = NULL
+  )
+saveit(12)
+```
+
+```{r}
+#| fig-height: 4
+#| fig-width: 6
+
+lm_robust(
+  war ~ s + r + members, test_dist, se_type = "stata"
+) |>
+  tidy() |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    term = c("Governance (s)", "Ideology (r)", "Order Membership")
+  ) |>
+  ggplot() +
+  aes(estimate, term, xmin = conf.low, xmax = conf.high) +
+  geom_pointrange() +
+  geom_vline(
+    xintercept = 0,
+    lty = 2
+  ) +
+  labs(
+    title = expression(
+      "Leader deviation + order collapse "%->%" more systemic conflict"
+    ),
+    subtitle = "OLS estimates from simulation data for change to % systemic order membership",
+    x = NULL,
+    y = NULL
+  ) +
+  theme(
+    plot.title.position = "plot"
+  ) +
+  scale_x_continuous(
+    labels = scales::percent
+  )
+saveit(13)
+```
+
