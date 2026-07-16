@@ -1,3 +1,4 @@
+
 # simulate predictions from a time-series
 
 sim_pred <- function(fit, n = 1, its = 200, ci = 0.95) {
@@ -41,7 +42,8 @@ sim_pred <- function(fit, n = 1, its = 200, ci = 0.95) {
 ## version that works with lm_ts()
 
 sim_pred_ts <- function(fit, n = 1, its = 10000, ci = 0.95) {
-  se <- sqrt(diag(vcov(fit)))
+  #se <- sqrt(diag(vcov(fit)))
+  res <- model.frame(fit)$y - fitted(fit)
   coefs <- coef(fit)
   has_trend <- "trend" %in% names(coefs)
   has_drift <- "(Intercept)" %in% names(coefs)
@@ -50,12 +52,13 @@ sim_pred_ts <- function(fit, n = 1, its = 10000, ci = 0.95) {
   
   # Helper: draw one simulated prediction
   draw_pred <- function(lag_vals, time_index) {
-    coef_draw <- rnorm(length(coefs), coefs, se)
+    #coef_draw <- rnorm(length(coefs), coefs, se)
     x <- c()
     if (has_drift) x <- c(x, 1)                      # intercept
     x <- c(x, lag_vals)                               # lag terms
     if (has_trend) x <- c(x, time_index)              # trend
-    sum(coef_draw * x)
+    #sum(coef_draw * x)
+    sum(coefs * x) + sample(res, 1)
   }
   
   last_time <- length(fit$fitted.values)

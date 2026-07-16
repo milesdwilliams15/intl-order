@@ -1,5 +1,3 @@
-
-
 # dispute function --------------------------------------------------------
 
 # The euclidian distance between state 1 and 2's preferences over
@@ -9,8 +7,8 @@
 
 d <- function(r, s) {
   v <- runif(1)
-  disp_p <- sqrt(((r[1] - r[2]) * (1 - v))^2 + ((s[1] - s[2]) * v)^2)
-  rbinom(1, 1, disp_p)
+  prob_d <- sqrt(((r[1] - r[2]) * (1 - v))^2 + ((s[1] - s[2]) * v)^2)
+  rbinom(1, 1, prob_d)
 }
 
 
@@ -18,21 +16,19 @@ d <- function(r, s) {
 
 b <- function(k, ss) {
   # prob of war (of 2 rejecting an offer from 1)
-  x <- seq(0, 1, by = 0.1)
+  x <- seq(0, 1, by = 0.01)
   p_accept <- sapply(
     x,
     \(v) {
-      cost     <- k[2] + rnorm(500, 0, ss)
-      cost     <- ifelse(cost < 0, 0, cost)
-      accept   <- 1 - v >= (0.5 - cost)
-      # return rate of acceptance given x
-      mean(accept)
+      threshold <- v - 0.5
+      # Analytical: P(N(k[2], ss) >= threshold)
+      pnorm(threshold, mean = k[2], sd = ss, lower.tail = FALSE)
     },
-    simplify = "c"
+    simplify = c
   )
   p_war <- 1 - p_accept
   
-  # country 2 makes an offer given prob of acceptance 
+  # country 1 makes an offer given prob of acceptance 
   utilities <- p_war * (0.5 - k[1]) + (1 - p_war) * x
   
   # the optimal offer
@@ -96,15 +92,17 @@ run_sim <- function(data) {
               jdata$s[j])
       )
       if(dispute == 1) {
+        ## if dispute arises, start bargaining
         out[[j]] <- h(
           k  = c(idata$k, jdata$k[j]),
           ss = jdata$s[j],
-          hr = idata$hm > 0,
+          hr = idata$hm > 0, # did i contract to a hieararch?
           n  = length(data),
           s  = c(idata$s, data$s[data$hl == idata$hm])
         )[c(5, 7)]
       } else {
-        out[[j]] <- data.frame(p_war = 0, utility = 1)
+        ## if no dispute, Pr(war = 1) = 0 and countries each share issue equally
+        out[[j]] <- data.frame(p_war = 0, utility = 0.5)
       }
     }
     iout <- dplyr::bind_rows(out)
@@ -137,6 +135,7 @@ main_sim <- function(data, hs = 2) {
     out[[i]] <- run_sim(sdt)
   }
   
+  ## summarize the results
   dplyr::bind_rows(out) |>
     dplyr::group_by(id) |>
     dplyr::mutate(maxu = utility == max(utility)) |>
@@ -149,4 +148,3 @@ main_sim <- function(data, hs = 2) {
     dplyr::ungroup() |>
     dplyr::select(-maxu)
 }
-

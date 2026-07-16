@@ -1,0 +1,68 @@
+---
+title: "Memo"
+format: pdf
+---
+
+To the editorial team at *International Organization*,
+
+I am pleased to submit my manuscript, "An Order of Magnitude: Quantifying the Collapse of International Order," for consideration for publication in International Organization as a research note. I can firm that the submitted manuscript is original, and is not currently under review elsewhere. 
+
+This paper addresses a question of significant theoretical and policy relevance: can stress on international order be measured empirically and in near-real time? I propose two theoretically grounded metrics, and validate them against two episodes of international order collapse: the Soviet-led Communist International Order in the early 1990s and the contemporary US-led Liberal International Order as of 2025.
+
+The paper makes several contributions suited to IO's readership. It grounds empirical analysis in a computational network model of order formation recently presented in AJPS, applies established datasets (UNGA ideal points, V-Dem), and offers replicable methods for ongoing monitoring of order health. The findings carry direct implications for debates about international order, and the durability of the Liberal International Order in particular. These are all timely issues at the core of IO's research agenda.
+
+I look forward to your consideration and am grateful for you time.
+
+Sincerely,
+Miles D. Williams
+
+
+
+## Memo for ISQ
+
+
+To the editorial team at *International Studies Quarterly*,
+
+I am pleased to submit my manuscript, "An Order of Magnitude: Quantifying the Collapse of International Order," for consideration for publication in ISQ. I can confirm that the submitted manuscript is original, and is not currently under review elsewhere. 
+
+This paper addresses a question of significant theoretical and policy relevance: can stress on international order be measured empirically and in near-real time? I propose two theoretically grounded metrics, and validate them against two episodes of international order collapse: the Soviet-led Communist International Order in the early 1990s and the contemporary US-led Liberal International Order as of 2025.
+
+The paper makes several contributions suited to ISQ's readership. It grounds empirical analysis in a computational network model of order formation recently presented in AJPS, applies established datasets (UNGA ideal points, V-Dem), and offers replicable methods for ongoing monitoring of order health. The findings carry direct implications for debates about international order, and the durability of the Liberal International Order in particular. These are all timely issues at the core of ISQ's research agenda.
+
+I look forward to your consideration and am grateful for you time.
+
+Sincerely,
+Miles D. Williams
+
+## Memo for AJPS
+
+To the editorial team at the *American Journal of Political Science*,
+
+I am pleased to submit "An Order of Magnitude: Insights on International Order Collapse from a Dynamic Network Model of Order Formation" for consideration at the American Journal of Political Science. This paper proposes theoretically grounded metrics for measuring the collapse of international order, and applies them to both the Soviet-led Communist International Order and the US-led Liberal International Order.
+
+The manuscript makes contributions across theory and empirics. It builds on a recent computational network model of order formation proposed by van Beek and colleagues in recently published work in AJPS. More than replicate their model, I extend it to allow foreign policy and governance alignment between order hierarchs and subordinates to follow a dynamic endogenous process. Simulations with this substantial modification to the model demonstrate that order collapse follows when leaders deviate too far, too quickly, from subordinates' preferences, while subordinates can tolerate more gradual changes, even when they are substantial over time. 
+
+Empirical analysis using UNGA ideal points and V-Dem polyarchy data to proxy for foreign policy and governance alignment shows that substantial breaks in Communist Order alignment with the Soviet Union occurred during its period of collapse in the early 1990s, and that 2025 breaks in US alignment with Liberal Order members are statistically anomalous and historically significant in ways that parallel to those observed for the Communist Order during its collapse.
+
+These findings demonstrate the greater explanatory power of van Beek et al's model once the endogenous foreign policy and governance positions of hierarchs and subordinates are considered. They also provide a theoretically grounded justification for concerns about the current status of the Liberal Order. This work is both timely, and relevant to debates about America's current and future role in international politics.
+
+Thank you for your consideration.
+
+
+## Memo for JOP
+
+To the editorial team at JoP
+
+I am pleased to submit "An Order of Magnitude: Insights on International Order Collapse from a Dynamic Network Model of Order Formation" for consideration at the American Journal of Political Science. This paper proposes a novel theoretical extension of a computational network model of international order formation, which is used to inform a theoretically grounded analysis of the collapse of the Soviet-led Communist International Order and current stress on the US-led Liberal International Order. It is original, and not under consideration at another journal.
+
+Thank you for your consideration.
+
+
+
+The manuscript makes contributions across theory and empirics. It builds on a recent computational network model of order formation proposed by van Beek and colleagues in recently published work in AJPS. More than replicate their model, I extend it to allow foreign policy and governance alignment between order hierarchs and subordinates to follow a dynamic endogenous process. Simulations with this substantial modification to the model demonstrate that order collapse follows when leaders deviate too far, too quickly, from subordinates' preferences, while subordinates can tolerate more gradual changes, even when they are substantial over time. 
+
+Empirical analysis using UNGA ideal points and V-Dem polyarchy data to proxy for foreign policy and governance alignment shows that substantial breaks in Communist Order alignment with the Soviet Union occurred during its period of collapse in the early 1990s, and that 2025 breaks in US alignment with Liberal Order members are statistically anomalous and historically significant in ways that parallel to those observed for the Communist Order during its collapse.
+
+These findings demonstrate the greater explanatory power of van Beek et al's model once the endogenous foreign policy and governance positions of hierarchs and subordinates are considered. They also provide a theoretically grounded justification for concerns about the current status of the Liberal Order. This work is both timely, and relevant to debates about America's current and future role in international politics.
+
+Thank you for your consideration.

@@ -1,0 +1,410 @@
+---
+title: "Slowly, Then All at Once: Ideal Point Divergence as a Signal of International Order Collapse"
+author:
+  - name: "[Author Name]"
+    affiliation: "[Institution]"
+date: today
+format:
+  pdf:
+    documentclass: article
+    fontsize: 12pt
+    geometry: margin=1in
+    number-sections: true
+    cite-method: biblatex
+bibliography: references.bib
+biblio-style: authoryear
+abstract: |
+  International orders are generally thought to erode slowly, through the gradual
+  accumulation of geopolitical pressures, institutional failures, and shifts in the
+  distribution of power. Yet the historical record also contains episodes of sudden,
+  dramatic rupture—moments when a hegemon's coalition of supporters sharply diverges
+  from its lead state in ways that seem to presage systemic transformation. This paper
+  argues that rapid divergence in United Nations General Assembly (UNGA) ideal points
+  between a hegemon and member states of its international order constitutes a reliable
+  observable signal of imminent order collapse or profound transformation. Drawing on
+  the dynamic ideal point estimates of @baileyStrezhnevVoeten2017, we compare two
+  historical cases: the collapse of the Soviet-led Communist International Order in
+  the early 1990s and the apparent unraveling of the American-led Liberal International
+  Order beginning in 2025. In both cases, the period of most rapid divergence in
+  ideal points coincides with, or immediately precedes, systemic disruption—even as
+  the preceding decades show gradual, incremental drift. These patterns are consistent
+  with theoretical accounts that emphasize the role of hegemonic commitment and
+  credibility in sustaining follower alignment, and they suggest that ideal point
+  data may serve as a leading indicator of order breakdown. The findings carry
+  implications for how scholars measure and detect international order transition.
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
+
+# Introduction
+
+In 1989, as the Berlin Wall fell and communist regimes across Eastern Europe crumbled
+with startling speed, few observers had anticipated the pace of the collapse. The Soviet
+empire had seemed, until very recently, a durable fixture of the international system—a
+superpower with an extensive network of aligned states, security agreements, and ideological
+followers. And yet, by 1991, the Soviet Union itself had dissolved. Looking back, the
+signs of systemic disintegration were present, but they were easy to miss amid the noise
+of ordinary geopolitical friction.
+
+Today, many observers of international politics sense that something analogous may be
+occurring within the American-led Liberal International Order (LIO). The election of
+Donald Trump to a second presidential term in 2024, followed by a rapid deterioration
+in U.S. relations with its traditional allies, a retreat from multilateral institutions,
+and a striking shift in the United States' own foreign policy posture, has prompted a
+wave of commentary—and scholarly debate—about whether the LIO is approaching a breaking
+point [@mearsheimer2019; @cooleyNexon2020]. The question is no longer merely theoretical.
+
+But how would we know? How can scholars and policymakers distinguish a moment of genuine
+systemic disruption from a routine period of hegemonic friction? This paper proposes one
+answer: sudden, large-scale divergence in UNGA ideal points between a hegemon and the
+member states of its international order constitutes an observable, measurable signal of
+imminent or ongoing order collapse.
+
+We make this argument by comparing two historical episodes using the dynamic ideal point
+estimates developed by @baileyStrezhnevVoeten2017. The first is the collapse of the
+Soviet Communist International Order, where ideal point data reveal a dramatic—and
+historically unprecedented—divergence between communist bloc states and the USSR/Russia
+during the collapse period of 1989–1993. The second is the contemporary Liberal
+International Order, where an analogous pattern of sudden divergence appears to be
+unfolding between LIO member states and the United States, beginning sharply in 2025.
+In both cases, the preceding decades show not stability, but *gradual* divergence—a
+slow drift that accelerates dramatically at the moment of rupture.
+
+The paper proceeds as follows. Section 2 situates the argument within existing literatures
+on international order, hegemonic stability, and UNGA ideal points. Section 3 develops the
+theoretical logic linking ideal point divergence to order collapse. Section 4 describes
+the data and our measurement approach. Section 5 presents the two case comparisons.
+Section 6 discusses implications and limitations. Section 7 concludes.
+
+# Literature Review
+
+## International Orders: Construction, Maintenance, and Decline
+
+The scholarly literature on international order has long grappled with questions of how
+such orders are built and what sustains them over time. The foundational tradition of
+hegemonic stability theory—developed by @kindleberger1973, @gilpin1981, and later
+refined by @keohane1984—holds that stable international orders require a dominant state
+willing and able to supply the public goods that sustain cooperation: open markets, a
+reserve currency, security guarantees, and the enforcement of norms. When hegemonic
+capacity or will declines, the theory predicts, the order will erode.
+
+@ikenberry2001 offers a more institutionalist account, arguing that post-war orders
+endure not merely because of raw power, but because hegemons use institutions to bind
+themselves and reassure lesser states. Strategic restraint—the hegemon's willingness to
+operate within institutional constraints—generates legitimacy and lowers the cost for
+followers to remain within the order. On this account, it is not declining material
+capacity alone, but the *abandonment of institutional restraint*, that destabilizes an
+order. The hegemon's own behavior is thus endogenous to order stability.
+
+More recently, @cooleyNexon2020 have argued that hegemonic orders unravel through a
+combination of forces operating from above (great power revisionism), below (the
+proliferation of exit options for weaker states), and within (counter-order movements
+inside the dominant state itself). Their framework is particularly useful for the
+contemporary case, as it draws attention to the possibility that the principal threat
+to the LIO comes not from external challengers but from the United States itself.
+Similarly, @mearsheimer2019 argues that the liberal order was structurally destined to
+fail, because the universalist ambitions of liberal hegemony inevitably provoke
+nationalist resistance.
+
+What unites these diverse accounts is a shared emphasis on the relationship between
+hegemon and followers. Whether the mechanism is declining material capacity, institutional
+abandonment, or the proliferation of exit options, the empirical signature of order
+decline should be visible in how follower states position themselves relative to the
+hegemon. Ideal point data from the UNGA offer a means of tracking precisely this.
+
+## UNGA Voting, Ideal Points, and Alignment
+
+Scholars have long used UNGA voting behavior as a window into the foreign policy
+preferences of states. Early approaches relied on dyadic similarity scores—measures of
+how frequently two states voted together—but these face well-known limitations, particularly
+in making comparisons across time as the voting agenda changes [@voeten2004].
+
+The dynamic ideal point model of @baileyStrezhnevVoeten2017 addresses this limitation
+by estimating state preferences on a single latent dimension using an item-response
+framework that accounts for changes in the content of the UNGA agenda. The resulting
+estimates are explicitly calibrated to reflect positions relative to the U.S.-led liberal
+order, with higher values indicating closer alignment with the United States and lower
+values indicating alignment with the opposing bloc. Crucially, the dynamic structure of
+the model allows for valid comparisons across time—something dyadic similarity measures
+cannot reliably provide.
+
+These ideal points have been used to study a wide range of phenomena, including the
+extent to which the United States has become increasingly isolated in the post-Cold War
+period [@voeten2004], the geopolitical alignment consequences of trade and financial
+flows, and the behavior of rising powers in multilateral institutions. Yet the literature
+has not systematically examined ideal point divergence as a signal of order-level
+transformation. We take up that task here.
+
+## Detecting Order Transition: A Gap in the Literature
+
+Despite extensive theoretical attention to the rise and fall of international orders,
+the literature on how to *detect* order transition empirically remains thin. Most
+existing work focuses on ex post description—identifying the structural forces that
+produced a transition already known to have occurred—rather than identifying measurable
+indicators that might distinguish a transition in progress from routine hegemonic
+friction. This paper contributes to filling that gap. By examining the temporal dynamics
+of ideal point divergence across two historical cases, we identify a pattern—slow drift
+followed by sudden, dramatic divergence—that appears to characterize the collapse phase
+of international orders.
+
+# Theory
+
+## Orders as Alignment Equilibria
+
+We conceptualize an international order as an alignment equilibrium: a durable pattern
+in which a hegemon and a set of follower states maintain sufficiently similar foreign
+policy positions to sustain cooperative relationships, institutions, and norms. The
+hegemon provides order-sustaining public goods; followers benefit from the order and, in
+turn, align their behavior with its rules and values. UNGA ideal points provide an
+observable measure of this alignment: under a stable order, we would expect follower
+states to maintain ideal points broadly similar to (or converging toward) the hegemon's
+own position.
+
+This equilibrium is not static. It allows for gradual drift as the membership of the
+order changes, as follower states' domestic politics evolve, or as the hegemon's own
+preferences shift. Indeed, some degree of divergence between a hegemon and its followers
+is normal and expected—a simple consequence of the diversity of interests within any
+large coalition. The key theoretical claim of this paper is not that divergence is
+inherently destabilizing, but rather that *rapid, large-magnitude* divergence—divergence
+that breaks sharply from a previously established trend—signals a qualitative shift in
+the alignment equilibrium.
+
+## Why Divergence Accelerates at the Moment of Collapse
+
+We propose that two complementary mechanisms produce accelerated divergence at moments
+of order collapse, operating from opposite directions.
+
+The first mechanism is *follower defection under uncertainty*. When the hegemon's
+commitment to the order becomes uncertain—whether because of declining material capacity,
+a change in domestic political leadership, or an overt policy reversal—followers face a
+credibility problem. The benefits of alignment depend on the hegemon's continued
+provision of order-sustaining goods. As uncertainty about future provision rises,
+followers have incentives to hedge, diversifying their alignments and moving away from
+positions closely identified with the hegemon. This produces divergence in ideal points
+as followers collectively move away from the hegemon's position.
+
+The second mechanism is *hegemon drift*. In some cases, the driving force of divergence
+is not follower defection but a shift in the hegemon's own ideal point—a change in the
+hegemon's preferences that pulls it away from the order it built. This is particularly
+relevant in cases where domestic political change within the hegemon produces a government
+hostile to the order's norms and institutions. On this account, followers' ideal points
+may remain relatively stable while the hegemon's position shifts dramatically, producing
+a divergence that originates with the order's founder rather than its members.
+
+In practice, these mechanisms are not mutually exclusive. A hegemon that shifts its own
+preferences may trigger follower defection, and follower defection may encourage further
+drift in the hegemon's position. We do not adjudicate between these mechanisms here;
+instead, we treat the pattern of rapid divergence itself as the theoretically and
+empirically significant signal, leaving the identification of underlying mechanisms to
+future work.
+
+## Observable Implications
+
+The core observable implication of our argument is the following: the period immediately
+preceding or accompanying the collapse of an international order will exhibit a rate of
+ideal point divergence between hegemon and followers substantially larger than the
+background rate of gradual drift observed during the order's stable phase. We call this
+pattern *divergence acceleration* and treat it as a leading or coincident indicator of
+order-level systemic change.
+
+A secondary implication follows from the "slowly, then all at once" character of the
+proposed mechanism: ideal point data should reveal not a sudden shift from stability to
+divergence, but rather a pattern of *long-run gradual drift followed by sudden
+acceleration*. The gradual drift reflects the ordinary frictions and evolution of any
+large coalition; the acceleration reflects the qualitative change in the alignment
+equilibrium that accompanies collapse.
+
+# Data and Methods
+
+## Data
+
+Our analysis draws on the dynamic UNGA ideal point estimates of @baileyStrezhnevVoeten2017,
+as updated through 2025 by @voetenDataverse. These estimates place each state on a
+latent dimension in each year from 1946 to 2025, calibrated such that higher values
+reflect closer alignment with the U.S.-led liberal order. We treat the hegemon's ideal
+point as the reference value (normalized to zero in each year) and compute the average
+ideal point difference between the hegemon and a set of follower states for each year
+in our sample.
+
+For the Communist Order case, we define the hegemon as the USSR (succeeded by Russia
+after 1991) and the follower set as states that were members of the Soviet-aligned
+communist bloc during the Cold War. For the Liberal Order case, we define the hegemon
+as the United States and the follower set as states conventionally identified as members
+of the U.S.-led liberal international order—broadly, the community of liberal democracies
+and close U.S. partners. In both cases, we compute the average annual difference between
+the hegemon's ideal point and the mean ideal point of follower states, along with
+95 percent confidence intervals constructed via bootstrapping across member states.
+
+## Measurement Approach
+
+Our central measure—the average ideal point difference between follower states and the
+hegemon—has a straightforward interpretation. When this difference is close to zero,
+follower states are voting in ways closely aligned with the hegemon. When the difference
+is large and positive, follower states are voting in ways that diverge from the hegemon.
+When the difference becomes negative, follower states have, on average, moved to the
+*other side* of the hegemon's position—a particularly dramatic form of divergence.
+
+We make no causal claim that ideal point divergence *causes* order collapse; rather, we
+treat divergence as a measurable correlate of the political dynamics that produce collapse.
+We also acknowledge that the ideal point dimension is calibrated relative to the liberal
+order, which may create interpretive complications for the communist bloc case. We address
+this limitation in the discussion section.
+
+# Analysis
+
+## The Communist International Order
+
+Figure 1 displays the average ideal point difference between communist bloc states and
+the USSR/Russia from 1946 to 2025. The pattern reveals three distinct phases. During
+the Cold War (1946–1985), the average difference is positive and relatively stable,
+hovering between approximately 0.7 and 1.0 ideal point units. This reflects the
+alignment of communist bloc states with the USSR's position, with some variance
+consistent with the diversity of the bloc's membership and the occasional friction
+between Moscow and more independent communist governments.
+
+Beginning in the mid-1980s, and accelerating through the late 1980s, the average
+difference begins to decline—a gradual movement consistent with growing internal
+divergence within the bloc during the Gorbachev era. But the defining feature of the
+figure is what happens next: at the moment of collapse (the vertical line at 1991),
+the average difference plunges to nearly -1.0, more than two full ideal point units
+below its Cold War baseline. This represents the most dramatic divergence in the entire
+series—a period in which former communist bloc states found themselves, on average, on
+the opposite side of Russia's ideal point.
+
+After the collapse, the series gradually recovers. From 2000 onward, former communist
+states and Russia converge again, with the average difference returning to near-zero
+levels by the early 2000s before rising slightly in subsequent years. A notable spike
+occurs in the early 2020s, consistent with Russia's invasion of Ukraine and the
+realignment of many post-communist states in response.
+
+The temporal pattern is precisely what our theoretical framework predicts: a long period
+of gradual drift, followed by sudden and dramatic divergence at the moment of systemic
+rupture, followed by a gradual new equilibrium. The collapse of the Soviet order is
+legible in ideal point data as a structural break—a sharp discontinuity in the series
+that stands out against the background of ordinary variation.
+
+## The Liberal International Order
+
+Figure 2 displays the analogous series for the Liberal International Order: the average
+ideal point difference between LIO member states and the United States from 1946 to
+2025. The pattern is in some ways the mirror image of Figure 1, and in other ways
+strikingly different.
+
+The most distinctive feature of Figure 2 is the *long-run trajectory* of gradual
+divergence. From the mid-1960s onward, the average ideal point difference between LIO
+states and the United States declines steadily—from near-zero or slightly positive
+values in the early postwar period to consistently negative values (reflecting liberal
+order members voting to the "left" of the United States on the latent dimension) by
+the 1970s and 1980s. This pattern is consistent with Voeten's [-@voeten2004] finding
+that the United States became increasingly isolated in the UNGA over the post-Cold War
+period, and it is interpretable as a secular drift in which the United States gradually
+moved away from the multilateral consensus of its own coalition.
+
+By the 2000s and 2010s, the average difference is approximately -1.5, reflecting a
+substantial and persistent gap between the United States and its liberal order partners.
+There is some modest recovery in the 2020s—perhaps reflecting the Biden administration's
+reengagement with multilateralism—but the structural gap remains large.
+
+Then, in 2025, the series exhibits a sudden and dramatic plunge. The average difference
+drops sharply to approximately -2.5, a movement of roughly one full ideal point unit
+within a single year. This is the most rapid rate of change in the entire series—a
+sudden acceleration of the divergence trend that closely parallels the structural break
+visible in Figure 1 at the moment of Soviet collapse.
+
+Whether this represents the onset of LIO collapse, or merely a severe but reversible
+disruption, cannot be determined from the data alone. The question mark in the figure's
+title is intentional. But the *pattern*—slow drift followed by sudden acceleration—is
+consistent with our theoretical expectation that rapid divergence signals a qualitative
+shift in the alignment equilibrium underlying the order.
+
+## Comparative Interpretation
+
+Taken together, the two figures reveal a striking empirical regularity: in both cases,
+sudden large-magnitude divergence in UNGA ideal points accompanies the most dramatic
+moments of order-level disruption. In the Soviet case, that disruption is a completed
+historical event; in the liberal case, it appears to be ongoing. The parallels are not
+perfect—the Soviet collapse produced a temporary reversal in the direction of divergence
+(former bloc states moved past Russia's position), while the contemporary LIO case
+involves acceleration of an existing trend rather than reversal—but the basic signature
+of divergence acceleration is present in both.
+
+It is also worth noting what the data do *not* show. Neither series exhibits a sudden
+shift from complete stability to crisis. In both cases, the crisis-period divergence
+is preceded by years or decades of gradual drift. The "slowly, then all at once" pattern
+appears to be a genuine feature of international order dynamics, not an artifact of our
+measurement approach.
+
+# Discussion
+
+The findings reported here are descriptive, and we are careful not to overclaim causal
+identification. Several limitations merit acknowledgment.
+
+First, the ideal point estimates are calibrated relative to the liberal order, which
+means that the communist bloc case is measured somewhat obliquely: we are examining how
+communist states differ from the USSR on a dimension defined by distance from the
+American position. This is arguably appropriate—the dimension captures the main axis
+of Cold War geopolitical competition—but it introduces some interpretive complexity
+that future work using alternative measurement approaches might address.
+
+Second, our operationalization of "follower state" membership is necessarily somewhat
+arbitrary. The boundaries of both the communist bloc and the liberal order are contested,
+and different membership definitions would produce somewhat different time series.
+Sensitivity analyses using alternative membership criteria would strengthen confidence
+in the patterns we report.
+
+Third, and most importantly, we cannot rule out the possibility that the 2025
+divergence in the liberal order case reflects a temporary shock rather than a
+structural transition. Historical parallels with the Soviet case are suggestive, but
+they are not dispositive. The ideal point data will need to be tracked over the coming
+years to determine whether the divergence persists, deepens, or reverses.
+
+Notwithstanding these limitations, the findings make a genuine contribution to the
+study of international order. They demonstrate that UNGA ideal point data—a well-validated
+and widely used measurement tool—contains information about the dynamics of international
+order that has not previously been exploited systematically. They provide an empirical
+basis for the theoretical claim that rapid divergence is qualitatively different from
+gradual drift, and they suggest that ideal point trajectories may serve as leading
+indicators of order-level disruption in real time.
+
+# Conclusion
+
+This paper has argued that moments of rapid divergence in UNGA ideal points between a
+hegemon and its follower states constitute an observable signal of international order
+collapse or profound transformation. Drawing on two historical cases—the Soviet
+Communist International Order and the American Liberal International Order—we have
+shown that the period of most dramatic ideal point divergence coincides with systemic
+disruption in both instances. In the Soviet case, the divergence is a completed historical
+marker; in the liberal case, it is ongoing.
+
+The broader theoretical implication is that international orders do not simply erode
+silently until they are gone. They produce observable signals in the behavior of member
+states—signals that are legible in multilateral voting data if we know how to look. The
+"slowly, then all at once" pattern we document suggests that gradual drift and sudden
+acceleration are not independent phenomena but successive phases of a single process:
+the dissolution of an alignment equilibrium.
+
+For scholars of international order, this finding points toward a productive research
+agenda. Future work might examine additional historical cases of order disruption—the
+interwar collapse of the British-led liberal order, for instance, or the realignment
+following the Suez Crisis—to assess whether the divergence acceleration pattern
+generalizes. It might also attempt to identify the mechanisms underlying divergence:
+when is it driven primarily by hegemon drift, and when by follower defection? And it
+might develop more rigorous statistical methods for detecting structural breaks in ideal
+point series in real time, rather than retrospectively.
+
+For policymakers, the findings are sobering. The ideal point data suggest that the
+current moment may be qualitatively different from the periods of LIO stress that
+preceded it—that the divergence now underway is not simply a continuation of the
+long-run trend documented by Voeten [-@voeten2004] and others, but an acceleration of
+that trend to a historically unprecedented pace. Whether the order can survive that
+acceleration, or whether it has already crossed a threshold from which recovery is
+unlikely, remains to be seen. But the data suggest the question is not premature.
+
+\newpage
+
+# References
+
+::: {#refs}
+:::

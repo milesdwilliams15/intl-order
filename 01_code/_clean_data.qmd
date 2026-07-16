@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Clean + Prep Analysis Data
 
 ## Setup
@@ -115,3 +116,122 @@ write_csv(
 )
 ```
 
+=======
+# Clean + Prep Analysis Data
+
+## Setup
+
+R packages:
+
+```{r}
+library(tidyverse)
+library(here)
+library(peacesciencer)
+```
+
+## Get data
+
+Start with a baseline dyad-year dataset:
+
+```{r}
+create_dyadyears(
+  subset_years = 1816:2025
+) -> dt
+```
+
+
+### Int'l order
+
+Populate with international order data:
+
+```{r}
+## helper to add int'l order data to dyad-year dataset
+source(here("01_code", "_add_int_order.R"))
+
+dt |>
+  add_int_order() -> dt
+```
+
+### UN Ideal points
+
+Download and save the latest UNGA ideal points data.
+
+Source: https://dataverse.harvard.edu/file.xhtml?fileId=13642025&version=38.0
+
+Now, read in the data:
+
+```{r}
+idp <- read_csv(here("02_data", "idealpoints_1946-2025.csv"))
+```
+
+Add to dyad-year dataset:
+
+```{r}
+idp |>
+  transmute(
+    ccode, year, ideal = IdealPointFP
+  ) -> idp
+
+dt |>
+  left_join(
+    idp |> rename(ccode1 = ccode, ideal1 = ideal)
+  ) |>
+  left_join(
+    idp |> rename(ccode2 = ccode, ideal2 = ideal)
+  ) -> dt
+
+dt |>
+  mutate(
+    unga_dist = abs(ideal1 - ideal2)
+  ) -> dt
+```
+
+
+### Alliance based ideal points
+
+```{r}
+dt |>
+  add_fpsim(keep = "kappava") -> dt
+
+dt |>
+  rename(
+    ally_dist = kappava
+  ) -> dt
+```
+
+### Democracy based ideal points
+
+```{r}
+library(vdemdata)
+
+vdem |>
+  transmute(
+    ccode = COWcode,
+    year,
+    dem = v2x_polyarchy
+  ) -> dem
+
+dt |>
+  left_join(
+    dem |> rename(ccode1 = ccode, dem1 = dem)
+  ) |>
+  left_join(
+    dem |> rename(ccode2 = ccode, dem2 = dem)
+  ) -> dt
+
+dt |>
+  mutate(
+    demo_dist = abs(dem1 - dem2)
+  ) -> dt
+```
+
+## Save the final dataset
+
+```{r}
+write_csv(
+  dt,
+  here("02_data", "final_data.csv")
+)
+```
+
+>>>>>>> 2682635cb73af68a6c175cb5208d2410eb00c110

@@ -36,5 +36,12 @@ lm_ts <- function(y, data, n_lags = 1, drift = TRUE, trend = TRUE) {
   # Fit the model
   model <- lm_robust(model_formula, data = df_clean, se_type = "stata")
   
-  return(model)
+  # A list to return
+  out <- list(
+    model = model,
+    aic   = AIC(lm(model_formula, data = df_clean)) / nrow(df_clean)
+  )
+  
+  # Return the list
+  out
 }
